@@ -14,7 +14,14 @@ if status is-interactive
     alias cmdb 'git --git-dir=/root/.cmdb --work-tree=/' # mkdir /root/.cmdb && cd /root/.cmdb && git init --bare .
     alias tailf 'tail -f'
     alias csf 'sudo csf'
-    alias krrf 'kubectl rollout restart -f '
+    # rollout restart for every object in the given files, skipping HPAs (not restartable)
+    function krrf --description 'kubectl rollout restart -f, skipping HPAs'
+        for f in $argv
+            kubectl get -f $f -o json \
+                | jq '[(if .kind == "List" then .items[] else . end) | select(.kind != "HorizontalPodAutoscaler")] | {apiVersion: "v1", kind: "List", items: .}' \
+                | kubectl rollout restart -f -
+        end
+    end
     alias blockchain 'kubectl config use-context blockchain@prod'
     alias prod 'kubectl config use-context exchange@prod'
     alias stage 'kubectl config use-context exchange@stage'

@@ -1,8 +1,22 @@
 {
-  "nikneshan": "110876335",
-  "aref": "101934692",
-  "yara": "157350506",
-  "bea": "323101679",
-  "mahi": "1300543979",
-  "demo_channel": "-1001234567890"
+  "nikneshan": {
+    "chat_id": "110876335",
+    "username": "@nikneshan"
+  },
+  "aref": {
+    "chat_id": "101934692",
+    "username": "@ArefKebriaee"
+  },
+  "yara": {
+    "chat_id": "157350506",
+    "username": "@yarak"
+  },
+  "bea": {
+    "chat_id": "323101679",
+    "username": "@behnambaqeri"
+  },
+  "mahi": {
+    "chat_id": "1300543979",
+    "username": "@Mahi_mohrechi"
+  }
 }
